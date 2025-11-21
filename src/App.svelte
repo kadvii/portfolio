@@ -2,8 +2,9 @@
 import { gsap } from "gsap";
 import { onMount } from "svelte";
 import TextPlugin from "gsap/TextPlugin";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(TextPlugin);
+gsap.registerPlugin(TextPlugin, ScrollTrigger);
 
 let isModalOpen = false;
 
@@ -45,8 +46,12 @@ onMount(() => {
     opacity: 0,
   });
   gsap.from("#abo", {
+    scrollTrigger: {
+      trigger: "#abo",
+      start: "top 80%",
+    },
     x: -50,
-    duration: 2,
+    duration: 3,
     opacity: 0,
   });
   gsap.to("#text1", {
@@ -56,12 +61,29 @@ onMount(() => {
   },
   ease: "power2.out"
 });
+gsap.from("#pro", {
+    scrollTrigger: {
+      trigger: "#pro",
+      start: "top 80%",
+    },
+    y: 50,
+    duration: 3,
+    opacity: 0,
+});
+gsap.from("#pro_text", {
+    scrollTrigger: {
+      trigger: "#pro_text",
+      start: "top 80%",
+    },
+    x: 50,
+    duration: 3,
+    opacity: 0,
+});
 });
 
 
 </script>
 <main class="min-h-screen bg-[#0C0E2B] dark:bg-[#0C0E2B] text-slate-900 dark:text-white">
-  <!-- Header (fixed) -->
   <header class="fixed inset-x-0 top-0 bg-[#0C0E2B] z-50">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-24">
@@ -85,15 +107,18 @@ onMount(() => {
     </div>
   </header>
 
-  <!-- Main content (push below header) -->
+  <!-- Main content  -->
   <section class="pt-24">
-    <!-- full-bleed background row -->
 <div class="w-full bg-[#170F2F] h-200 pt-30">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
         <div class="flex flex-col md:flex-row items-center gap-30">
           <!-- img-->
-          <div>
+          <div class="relative w-fit">
             <img id="img4" class="rounded-3xl" src="../img2/Professional_Headsh2ot_Enhancement.png" alt="">
+
+                <img id="img1" class="w-50 absolute top-[-20%] left-[70%]" src="../img2/svelet(1).png" alt="">
+    <img id="img2" class="w-30 absolute top-[90%] left-[-15%]" src="../img2/python.png" alt="">
+    <img id="img3" class="w-50 absolute top-[-20%] left-[-30%]" src="../img2/hub200.png" alt="">
           </div>
           <div>
             <h1 id="text1" class="text-6xl font-semibold"></h1>
@@ -104,12 +129,6 @@ onMount(() => {
           </div>
         </div>
       </div>
-          <div>
-    <img id="img1" class="w-50 absolute top-[20%] left-[30%]" src="../img2/svelet(1).png" alt="">
-    <img id="img2" class="w-30 absolute top-[60%] left-[15%]" src="../img2/python.png" alt="">
-    <img id="img3" class="w-50 absolute top-[20%] left-[12%]" src="../img2/hub200.png" alt="">
-    </div>
-
   </div>
   </section>
   <div id="abo" class="bg-[#2e2643] p-5 m-5">
@@ -132,5 +151,29 @@ My goal is to combine creativity and functionality to deliver amazing digital ex
       </div>
     </div>
   {/if}
-  
+  <!-- projects -->
+  <div>
+    <h1 class="flex justify-center text-6xl pt-10 text-[#F2277E]">Projects</h1>
+    <div class="flex ">
+      <img id="pro" class="mx-auto pt-10" src="../img2/Screenshot 2025-11-21 233052.png" alt="">
+      <div id="pro_text" class="flex flex-col justify-center px-20 w-1/2 gap-5">
+      <h1 class="text-5xl font-semibold">To Do List</h1>
+      <p class="text-3xl gap-5">Type your tasks below and click "Add" to save them. Click a task to mark it as done, or double-click to remove it.</p>
+      </div>
+    </div>
+  </div>
+  <!-- footer -->
+  <dir>
+    <footer class="relative mt-20 bg-gray-900 px-4 pt-20">
+  <nav aria-label="Footer Navigation" class="mx-auto mb-10 flex max-w-lg flex-col gap-10 text-center sm:flex-row sm:text-left sm:justify-center ">
+    <a href="" class="hover:text-blue-600 text-2xl">07810771804</a>
+    <a class="hover:text-blue-600 text-2xl" href="https://www.linkedin.com/in/abdulqader-hafiz-kad-b539a823b">linkedin</a>
+         <a class="hover:text-blue-600 text-2xl" href="https://www.instagram.com/kad_vii">instagram</a>
+         <a class="hover:text-blue-600 text-2xl" href="https://github.com/kadvii">github</a>
+         <a class="hover:text-blue-600 text-2xl" href="https://www.behance.net/abdelkaderfiras1">behance</a>
+         <a class="hover:text-blue-600 text-2xl" href="mailto:kadvii14@gmail.com">kadvii14@gmail.com</a>
+  </nav>
+  <p class="py-10 text-center text-gray-300"></p>
+</footer>
+  </dir>
 </main>
